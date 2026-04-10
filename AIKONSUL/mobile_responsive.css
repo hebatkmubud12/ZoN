@@ -1,0 +1,56 @@
+﻿
+/* ============================================
+   MOBILE RESPONSIVE — FINAL OVERRIDES
+   ============================================ */
+@media (max-width: 768px) {
+    .hero-content {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .hero-subtitle { text-align: center; }
+    .footer-brand-header { justify-content: center; }
+    .footer-tagline {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-brand-wrapper { align-items: center; }
+    .tagline-container { text-align: center; }
+    .footer-tagline .tagline-text { text-align: center; }
+    .footer-copyright-redesign { text-align: center; }
+    .footer-links ul { align-items: center; }
+    .footer-links li::before { display: none; }
+    .footer-socials {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .nav-mobile {
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+        opacity: 0;
+        display: flex !important;
+        pointer-events: none;
+    }
+    .nav-mobile.open {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: all;
+    }
+    .layanan-grid { grid-template-columns: 1fr !important; gap: 1rem; }
+    .info-title-new { font-size: 1.55rem; text-align: center; }
+    .info-description { text-align: center; }
+}
+
+@media (max-width: 480px) {
+    .footer-brand-header { gap: 0.6rem; }
+    .footer-logo-wrapper-new { width: 44px; height: 44px; }
+    .footer-tagline .zon { font-size: 1.5rem; }
+    .footer-tagline .tagline-text { font-size: 0.88rem; }
+    .hero-title { font-size: 1.8rem; }
+    .hero-subtitle { font-size: 1rem; line-height: 1.6; }
+    .footer-grid { gap: 2rem; }
+}

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Zon AI</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Identity Services SDK -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow-elite: 0 20px 50px rgba(0, 0, 0, 0.05);
+            --radius-xl: 32px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            color: var(--text-main);
+            padding: 2rem 0;
+        }
+
+        /* Animated Aura Background */
+        .bg-aura {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 0% 0%, rgba(2, 132, 199, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                #ffffff;
+        }
+
+        .bg-aura::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(2, 132, 199, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.5;
+        }
+
+        /* Glass Login Card */
+        .login-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            padding: 3.5rem 2.5rem;
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 440px;
+            box-shadow: var(--shadow-elite);
+            animation: cardEntry 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            position: relative;
+        }
+
+        @keyframes cardEntry {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 3rem;
+        }
+
+        .logo-wrapper {
+            width: 84px;
+            height: 84px;
+            background: var(--primary);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-wrapper:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .logo-img {
+            width: 50%;
+            height: 50%;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        .brand-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .brand-text span {
+            background: linear-gradient(135deg, var(--primary), #6366f1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Form Controls */
+        .form-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-title h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-title p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-left: 0.5rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1.25rem;
+            color: var(--text-secondary);
+            opacity: 0.5;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        input {
+            width: 100%;
+            padding: 1rem 1.25rem 1rem 3rem;
+            border-radius: 16px;
+            border: 1.5px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.5);
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.08);
+        }
+
+        input:focus+.input-icon {
+            color: var(--primary);
+            opacity: 1;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1.25rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 5px;
+            transition: color 0.2s ease;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+
+        /* Login Button */
+        .login-btn {
+            width: 100%;
+            padding: 1.1rem;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(2, 132, 199, 0.3);
+        }
+
+        .login-btn:hover::after {
+            left: 100%;
+        }
+
+        .login-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Google Login Feature */
+        .separator {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            opacity: 0.6;
+            font-weight: 500;
+        }
+
+        .separator::before,
+        .separator::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .separator:not(:empty)::before {
+            margin-right: 1rem;
+        }
+
+        .separator:not(:empty)::after {
+            margin-left: 1rem;
+        }
+
+        .google-btn {
+            width: 100%;
+            padding: 0.9rem;
+            border-radius: 16px;
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .google-btn img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .google-btn:hover {
+            background: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e1;
+        }
+
+        .google-btn:active {
+            transform: translateY(0);
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-note a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 2.5rem 1.5rem;
+                border-radius: 0;
+                height: 100vh;
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                border: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-aura"></div>
+
+    <div class="login-card">
+        <div class="logo-section">
+            <div class="logo-wrapper">
+                <img src="assets/zon.png" alt="Logo" class="logo-img">
+            </div>
+            <div class="brand-text" style="color: #6366f1;">Zon <span></span></div>
+        </div>
+
+        <div class="form-title">
+            <h2>Selamat Datang</h2>
+            <p>Silakan masuk menggunakan akun Gmail Anda</p>
+        </div>
+
+        <div class="login-form">
+            <div class="form-group">
+                <label class="input-label">Email</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="emailInput" placeholder="nama@gmail.com" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="input-label">Kata Sandi</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="passwordInput" placeholder="••••••••" required>
+                    <i class="fas fa-eye-slash password-toggle" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <button class="login-btn" onclick="handleLogin()">Masuk Sekarang</button>
+
+            <div class="separator">Atau masuk dengan</div>
+
+            <!-- Official Google Sign-In Button Container -->
+            <div id="googleBtn" style="width: 100%; margin-top: 5px;"></div>
+
+            <div class="footer-note">
+                Belum punya akun? <a href="https://wa.me/6285122473310" target="_blank">Hubungi Admin</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const togglePassword = document.querySelector('#togglePassword');
+        const passwordInput = document.querySelector('#passwordInput');
+
+        togglePassword.addEventListener('click', function () {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        function handleLogin() {
+            const emailInput = document.querySelector('#emailInput');
+            const passwordInput = document.querySelector('#passwordInput');
+
+            if (!emailInput.value || !passwordInput.value) {
+                showToast('Email dan Kata Sandi tidak boleh kosong!');
+                return;
+            }
+
+            // Enforce @gmail.com validation
+            if (!emailInput.value.toLowerCase().endsWith('@gmail.com')) {
+                showToast('Email harus menggunakan @gmail.com!');
+                return;
+            }
+
+            // Save user info for dashboard display (session only)
+            sessionStorage.setItem('zon_user', emailInput.value);
+
+            // UI Feedback before redirect
+            const btn = document.querySelector('.login-btn');
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Menghubungkan...';
+            btn.style.pointerEvents = 'none';
+            btn.style.opacity = '0.8';
+
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 800);
+        }
+
+        // Initialize Google Identity Services
+        window.onload = function () {
+            // Updated with User's Real Client ID
+            const CLIENT_ID = "882996847377-h7v1kdrnta5imvlrl49qh1obbradtlir.apps.googleusercontent.com";
+
+            google.accounts.id.initialize({
+                client_id: CLIENT_ID,
+                callback: handleCredentialResponse,
+                auto_select: false,
+                cancel_on_tap_outside: true
+            });
+
+            google.accounts.id.renderButton(
+                document.getElementById("googleBtn"),
+                {
+                    theme: "outline",
+                    size: "large",
+                    width: "440", // Matches card width
+                    text: "continue_with",
+                    shape: "pill"
+                }
+            );
+
+            // Optional: Show One Tap prompt
+            // google.accounts.id.prompt(); 
+        }
+
+        function handleCredentialResponse(response) {
+            // Decode JWT to get user info
+            const payload = JSON.parse(atob(response.credential.split('.')[1]));
+            const email = payload.email;
+            const name = payload.name;
+            
+            console.log("Welcome " + name + " (" + email + ")");
+            
+            // Show loading state and welcome message
+            const container = document.getElementById('googleBtn');
+            container.innerHTML = `
+                <div style="text-align:center; color: var(--primary); font-weight: 600;">
+                    <i class="fas fa-circle-notch fa-spin"></i> Memverifikasi...<br>
+                    <span style="font-size:0.85rem; color: var(--text-secondary); margin-top: 5px; display:block;">Selamat datang, ${name}</span>
+                </div>
+            `;
+
+            // Save real user info for dashboard
+            sessionStorage.setItem('zon_user', email);
+
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1500);
+        }
+
+        // Custom simple toast placeholder (using alert for now but cleaner)
+        function showToast(msg) {
+            alert(msg);
+        }
+    </script>
+</body>
+
+</html>
